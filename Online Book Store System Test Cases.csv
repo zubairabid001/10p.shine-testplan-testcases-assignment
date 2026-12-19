@@ -1,0 +1,33 @@
+Test Case ID,Test Steps,Expected Results,Status,Functional Requirements
+TC-REG-01,"Open Register; enter valid name, new email and valid password; submit.",A new user account is created successfully.,Pass,FR-01
+TC-REG-02,Open Register; enter an email that is already registered; complete other fields; submit.,Registration is rejected with an already-registered email message.,Pass,FR-01
+TC-REG-03,Open Register; enter an invalid email format; submit the form.,Email format validation is displayed and registration is not completed.,Pass,FR-01
+TC-REG-04,Open Register; leave required fields empty; submit the form.,Required-field validation is displayed.,Pass,FR-01
+TC-REG-05,Open Register; enter a password that does not meet the password rules; submit.,The system rejects the weak password or displays password requirements.,Fail,FR-01
+TC-LOG-01,Open Login; enter registered email and correct password; submit.,User is logged in successfully.,Pass,FR-02
+TC-LOG-02,Open Login; enter registered email and incorrect password; submit.,Login is rejected and an appropriate error message is displayed.,Pass,FR-02
+TC-LOG-03,Open Login; enter an unregistered email and password; submit.,Login is rejected with an appropriate error message.,Pass,FR-02
+TC-LOG-04,Open Login; leave email and/or password empty; submit.,Required-field validation is displayed.,Pass,FR-02
+TC-CAT-01,Open the book catalog section.,Available books are displayed in the catalog.,Pass,FR-03
+TC-CAT-02,Open a book details page and review its information.,"Book title, author, price and description are displayed where supported.",Fail,FR-05
+TC-CAT-03,Open the catalog when no books are available or use an empty catalog state.,A suitable no-books message is displayed.,Blocked,FR-03
+TC-CAT-04,Select a book from the catalog.,The selected book's details page opens correctly.,Pass,FR-05
+TC-SRC-01,Enter an existing book title in the search field and submit.,Matching books are displayed.,Pass,FR-04
+TC-SRC-02,Enter an existing author name in the search field and submit.,Books matching the author are displayed.,Fail,FR-04
+TC-SRC-03,Search using an available book category.,"Books matching the selected category are displayed, if category search is supported.",Blocked,FR-04
+TC-SRC-04,Enter a search term that does not match any available book.,A no-results message or empty result state is displayed.,Pass,FR-04
+TC-CART-01,Open a book and select Add to Cart.,The selected book is added to the shopping cart.,Pass,FR-06
+TC-CART-02,Add a book to the cart; open the cart; remove the item.,The selected book is removed from the cart.,Pass,FR-07
+TC-CART-03,Add one or more books to the cart; view the cart total.,The cart total is calculated and displayed correctly.,Pass,FR-08
+TC-CART-04,Add multiple books; remove one item; check the updated total.,The cart total updates correctly after item removal.,Pass,"FR-07, FR-08"
+TC-CART-05,Remove all items or open an empty cart.,The cart displays an empty-cart message or state.,Pass,"FR-06, FR-07"
+TC-CHK-01,Add a book to the cart and select Checkout.,The checkout process opens for the user.,Pass,FR-09
+TC-CHK-02,Proceed to checkout; enter valid delivery information; continue.,Valid delivery details are accepted.,Pass,FR-09
+TC-CHK-03,Proceed to checkout; leave required delivery fields empty; continue.,Required-field validation is displayed.,Pass,FR-09
+TC-CHK-04,Proceed through checkout using an available valid payment method or payment sandbox.,Payment is accepted and the order is completed.,Blocked,FR-10
+TC-CHK-05,"Attempt checkout using an invalid or declined payment method, if supported.",Payment is rejected and an appropriate error message is displayed.,Blocked,FR-10
+TC-CHK-06,Complete a successful order.,An order confirmation page or message is displayed.,Blocked,FR-11
+TC-ORD-01,Log in with an account that has order history; open order history.,Previous orders are displayed.,Pass,FR-12
+TC-ORD-02,Open an order from the order history page.,The selected order's details are displayed correctly.,Pass,FR-12
+TC-ORD-03,Log in with a new account that has no orders; open order history.,A suitable no-orders message or state is displayed.,Pass,FR-12
+TC-ORD-04,Log in with a second account and open order history.,Only orders belonging to the logged-in account are displayed.,Blocked,FR-12
